@@ -9,7 +9,7 @@
 | Alumno | Juliet Rosaura Piñero Leon |
 | Proyecto n.º | 36 |
 | Sitio de referencia | Bitly |
-| Compañero revisor | <usuario-github-revisor> |
+| Compañero revisor | Por asignar |
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema
@@ -95,3 +95,4 @@ erDiagram
     text referrer
     timestamptz clicked_at
   }
+  ```
