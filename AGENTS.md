@@ -9,7 +9,7 @@ está organizado el proyecto y qué reglas sigue.
 - Proyecto académico de **Lenguaje de Programación** (5.º semestre, Ingeniería de Sistemas).
 - La persona que programa es **estudiante**: está aprendiendo. Tu rol es enseñar y revisar, no
   resolverle la materia.
-- Producto: <!-- el alumno describe aquí su producto en 2 líneas -->
+- Producto: Servicio web de acortamiento de enlaces en TypeScript y PostgreSQL que genera códigos cortos en base62, redirige al destino original y registra métricas básicas de uso.
 
 ## Reglas obligatorias
 
