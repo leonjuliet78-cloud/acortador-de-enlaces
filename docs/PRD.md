@@ -1,4 +1,4 @@
-# PRD · <Nombre de tu producto>
+# PRD · BaseLink
 
 > Documento de requisitos del producto (Product Requirements Document).
 > Complétalo en el Sprint 0 (historia H0.3) y pide la aprobación del profesor en un Issue.
@@ -6,54 +6,60 @@
 
 | Campo | Valor |
 | --- | --- |
-| Alumno | |
-| Proyecto n.º | |
-| Sitio de referencia | |
-| Compañero revisor | |
+| Alumno | Juliet Rosaura Piñero Leon |
+| Proyecto n.º | 36 |
+| Sitio de referencia | Bitly |
+| Compañero revisor | <usuario-github-revisor> |
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema
 
-¿Qué problema real resuelve y a quién le duele? (3 a 5 líneas)
+Las direcciones web (URLs) largas y con parámetros son difíciles de copiar, se rompen en mensajes y no permiten saber cuántos clics reciben. Quienes comparten enlaces a diario —como estudiantes, creadores de contenido y comercios— necesitan acortar URLs rápido, redirigir sin demoras y ver estadísticas claras de uso.
 
 ## 2. Usuarios
 
-- **Usuario principal:** quién es, qué necesita, desde qué dispositivo entra.
-- **Usuario secundario:**
+- **Usuario principal:** Persona que acorta enlaces desde su teléfono o computadora y revisa cuántos clics tuvo cada uno.
+- **Usuario secundario:** Administrador que consulta el resumen general de enlaces y clics del sistema y modera enlaces.
 
 ## 3. Objetivo y métrica de éxito
 
-Ejemplo: «Un bodeguero registra una venta en menos de 10 segundos».
+Un usuario crea un enlace corto en menos de 5 segundos y cada redirección suma el clic y responde en menos de 100 ms.
 
 ## 4. Alcance del MVP
 
-Entre 5 y 8 funcionalidades que SÍ entran este semestre.
-
-1.
-2.
-3.
+1. Acortar URLs largas generando códigos en Base62 (`encodeBase62`).
+2. Redirigir desde el código corto hacia la URL original y sumar +1 a los clics en PostgreSQL.
+3. Listar, buscar y ordenar enlaces (por clics o fecha) y eliminar los que ya no sirvan.
+4. Mostrar estadísticas de clics mediante gráficos dibujados en Canvas o SVG.
+5. Importar y exportar enlaces en formato CSV.
+6. Iniciar sesión y registrarse con roles (`user` y `admin`).
+7. Leer códigos QR con la cámara del dispositivo como entrada alternativa.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
 
-Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglés y en plural.
-
 | Funcionalidad | Carpeta |
 | --- | --- |
-| Ejemplo: ventas | `src/sales` |
-| | |
+| Enlaces y redirección | `src/links` |
+| Analíticas y gráficos | `src/analytics` |
+| Usuarios y roles | `src/users` |
 
 ## 5. Fuera de alcance
 
-Lo que NO vas a construir.
-
--
+- Dominios personalizados pagos.
+- Páginas tipo "link-in-bio" o publicidad antes de redirigir.
+- Pasarelas de pago o cobros por suscripción.
 
 ## 6. Requisitos funcionales
 
 | ID | Requisito | Prioridad (alta, media, baja) |
 | --- | --- | --- |
-| RF-01 | | |
-| RF-02 | | |
+| RF-01 | Validar URL y generar código corto con Base62. | alta |
+| RF-02 | Redirigir por código corto e incrementar clics en PostgreSQL. | alta |
+| RF-03 | Listar, buscar, ordenar y eliminar enlaces. | alta |
+| RF-04 | Autenticación con roles (`user` y `admin`). | alta |
+| RF-05 | Graficar estadísticas de clics en Canvas o SVG. | media |
+| RF-06 | Importar y exportar enlaces en CSV. | media |
+| RF-07 | Escanear códigos QR desde la cámara. | baja |
 
 ## 7. Requisitos no funcionales
 
@@ -64,30 +70,28 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
-
 ```mermaid
 erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
+  USERS ||--o{ LINKS : crea
+  LINKS ||--o{ CLICK_EVENTS : registra
+  USERS {
     int id PK
-    text nombre
-    text telefono
+    text email UK
+    text password_hash
+    text role
+    timestamptz created_at
   }
-  PEDIDO {
+  LINKS {
     int id PK
-    int cliente_id FK
-    timestamptz creado_en
+    int user_id FK
+    text original_url
+    text code UK
+    int clicks
+    timestamptz created_at
   }
-```
-
-## 9. Reto técnico distintivo
-
-El que te tocó en el catálogo y cómo piensas resolverlo.
-
-## 10. Riesgos y preguntas abiertas
-
--
+  CLICK_EVENTS {
+    int id PK
+    int link_id FK
+    text referrer
+    timestamptz clicked_at
+  }
