@@ -70,7 +70,7 @@ Un usuario crea un enlace corto en menos de 5 segundos y cada redirección suma 
 
 ## 8. Modelo de datos
 
-```mermaid
+<pre class="mermaid">
 erDiagram
   USERS ||--o{ LINKS : crea
   LINKS ||--o{ CLICK_EVENTS : registra
@@ -95,4 +95,4 @@ erDiagram
     text referrer
     timestamptz clicked_at
   }
-  ```
+</pre>
