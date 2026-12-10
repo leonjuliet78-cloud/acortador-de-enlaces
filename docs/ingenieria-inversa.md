@@ -51,7 +51,15 @@ En la portada de Bitly (`https://bitly.com/`), la pestaña **Red** muestra petic
 
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
-1. *(Pendiente para H1.3)* Simplificar la carga de estilos y fuentes en la versión propia sin depender de scripts de telemetría ni widgets externos innecesarios para la portada.
-2. *(Pendiente para H1.3)* Mejorar la consistencia visual, el contraste y los espaciados internos manteniendo el fondo claro y el radio de borde de `4px`.
-3. *(Pendiente para H1.3)* Manejar el estado de la interfaz de forma local y predecible sin acoplarlo a cookies o trackers de terceros.
+1. **Accesibilidad y foco:** se añadió el enlace *Saltar al contenido principal* (`#main-content`), `tabindex="-1"` en `<main>`, corrección del selector `box-sizing` y anuncio accesible (`role="status"`) al copiar.
+2. **UX y retroalimentación:** al copiar un enlace se muestra confirmación visual y de estado, y se limpian errores previos al cambiar de vista o escribir en el campo de URL.
+3. **Rendimiento y validación:** carga ligera sin scripts de terceros, validación de URL con `http://` o `https://` (máximo 2048 caracteres) y renderizado de la lista solo cuando corresponde.
 
+### Comparativa Lighthouse (`http://localhost:5173/`)
+
+| Categoría | Antes (Base) | Después (H1.3) |
+| :--- | :---: | :---: |
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 96 | 96 |
+| SEO | 91 | 91 |

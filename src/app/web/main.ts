@@ -80,6 +80,7 @@ function startLinkScreens(): void {
     const createdResult = byId<HTMLDivElement>('created-result');
     const createdShortUrl = byId<HTMLElement>('created-short-url');
     const copyCreatedBtn = byId<HTMLButtonElement>('copy-created-btn');
+    const statusMessage = byId<HTMLParagraphElement>('status-message');
 
     const linkCount = byId<HTMLSpanElement>('link-count');
     const linkList = byId<HTMLUListElement>('link-list');
@@ -100,6 +101,9 @@ function startLinkScreens(): void {
     let selectedDetailId: number | null = null;
 
     function showScreen(target: ScreenId): void {
+        formError.textContent = '';
+        statusMessage.textContent = '';
+
         screenCreate.hidden = target !== 'create';
         screenList.hidden = target !== 'list';
         screenStats.hidden = target !== 'stats';
@@ -121,11 +125,14 @@ function startLinkScreens(): void {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(text);
                 button.textContent = 'Copiado';
+                statusMessage.textContent = `Enlace copiado al portapapeles: ${text}`;
             } else {
                 button.textContent = 'No disponible';
+                statusMessage.textContent = 'El portapapeles no está disponible en este contexto.';
             }
         } catch {
             button.textContent = 'No disponible';
+            statusMessage.textContent = 'No se pudo copiar el enlace automáticamente.';
         }
         window.setTimeout(() => {
             button.textContent = previousText;
@@ -265,6 +272,12 @@ function startLinkScreens(): void {
     navList.addEventListener('click', () => showScreen('list'));
     navStats.addEventListener('click', () => showScreen('stats'));
 
+    urlInput.addEventListener('input', () => {
+        if (formError.textContent) {
+            formError.textContent = '';
+        }
+    });
+
     copyCreatedBtn.addEventListener('click', () => {
         if (!lastCreatedCode) return;
         void copyText(formatShortDisplay(lastCreatedCode), copyCreatedBtn);
@@ -273,6 +286,7 @@ function startLinkScreens(): void {
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         formError.textContent = '';
+        statusMessage.textContent = '';
 
         const rawUrl = urlInput.value.trim();
         if (!rawUrl) {
@@ -307,7 +321,6 @@ function startLinkScreens(): void {
         createdShortUrl.textContent = formatShortDisplay(created.code);
         createdResult.hidden = false;
         urlInput.value = '';
-        renderList();
     });
 
     showScreen('create');
