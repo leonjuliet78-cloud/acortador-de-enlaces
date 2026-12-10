@@ -1,6 +1,7 @@
 // Interacciones de tu recreación (JavaScript puro)
-{ const linksData = [id: 1, slug: "lp-guia", url: "https://ejemplo.com/guia-rapida", clicks: 128 },
-{ id: 2, slug: "lp-docs", url: "https://ejemplo.com/documentacion", clicks: 64 }
+const linksData = [
+    { id: 1, slug: "lp-guia", url: "https://ejemplo.com/guia-rapida", clicks: 128 },
+    { id: 2, slug: "lp-docs", url: "https://ejemplo.com/documentacion", clicks: 64 }
 ];
 
 const tabs = document.querySelectorAll(".tab-btn");
