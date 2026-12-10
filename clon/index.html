@@ -1,19 +1,64 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkPulse · Recreación de experiencia</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">LP</span>
+      <span class="brand-name">LinkPulse</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Vistas principales">
+      <button type="button" class="tab-btn is-active" data-view="create">1. Acortar</button>
+      <button type="button" class="tab-btn" data-view="links">2. Mis enlaces</button>
+      <button type="button" class="tab-btn" data-view="stats">3. Métricas</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="view-create" class="view is-active" aria-label="Crear enlace corto">
+      <h1>Acorta tus enlaces en segundos</h1>
+      <p class="subtitle">Crea enlaces breves y revisa su rendimiento desde un solo lugar.</p>
+      <form id="shorten-form" class="card form-grid">
+        <label for="long-url">URL de destino</label>
+        <input id="long-url" type="url" placeholder="https://ejemplo.com/articulo-largo" required />
+
+        <label for="custom-slug">Alias personalizado (opcional)</label>
+        <input id="custom-slug" type="text" placeholder="mi-enlace" />
+
+        <button type="submit" class="btn-primary">Generar enlace</button>
+      </form>
+      <div id="result-box" class="card result-box" hidden>
+        <p class="result-label">Enlace listo:</p>
+        <div class="result-row">
+          <code id="short-url-output"></code>
+          <button type="button" id="copy-btn" class="btn-secondary">Copiar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-links" class="view" aria-label="Listado de enlaces">
+      <h1>Mis enlaces</h1>
+      <div id="links-list" class="stack"></div>
+    </section>
+
+    <section id="view-stats" class="view" aria-label="Métricas y detalle">
+      <h1>Métricas del enlace</h1>
+      <div id="stats-detail" class="card stack"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>LinkPulse · Prototipo visual del Sprint 1</p>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+
 </html>
