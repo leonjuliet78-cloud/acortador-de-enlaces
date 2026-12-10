@@ -10,6 +10,8 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
   <header class="site-header">
     <h1>Acortador de enlaces</h1>
     <p class="muted">Crea enlaces cortos, revisa tu listado y consulta métricas básicas.</p>
@@ -20,7 +22,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Pantalla 1: Crear / acortar enlace -->
     <section id="screen-create" aria-labelledby="create-title">
       <h2 id="create-title">Acortar enlace</h2>
@@ -40,6 +42,7 @@
           <strong id="created-short-url"></strong>
           <button type="button" id="copy-created-btn">Copiar</button>
         </div>
+        <p id="status-message" class="status-msg" role="status" aria-live="polite"></p>
       </div>
     </section>
 
