@@ -1,42 +1,87 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mi producto · proyecto de Lenguaje de Programación" />
-    <title>Mi producto</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <h1>Mi producto</h1>
-      <p>Plantilla de ejemplo. Reemplaza esta pantalla por la de tu producto.</p>
-    </header>
 
-    <main>
-      <section aria-labelledby="new-task-title">
-        <h2 id="new-task-title">Nueva tarea</h2>
-        <form id="task-form" novalidate>
-          <label for="task-title">Título</label>
-          <div class="row">
-            <input id="task-title" name="title" type="text" maxlength="120" required autocomplete="off" />
-            <button type="submit">Agregar</button>
-          </div>
-          <p id="form-error" class="error" role="alert"></p>
-        </form>
-      </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acortador de enlaces · Lenguaje de Programación" />
+  <title>Acortador de enlaces</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
 
-      <section aria-labelledby="list-title">
-        <h2 id="list-title">Tareas <span id="task-count" class="count"></span></h2>
-        <ul id="task-list" class="task-list"></ul>
-        <p id="empty-state" class="muted" hidden>Todavía no hay tareas.</p>
-      </section>
-    </main>
+<body>
+  <header class="site-header">
+    <h1>Acortador de enlaces</h1>
+    <p class="muted">Crea enlaces cortos, revisa tu listado y consulta métricas básicas.</p>
+    <nav aria-label="Pantallas principales" class="screen-nav">
+      <button type="button" id="nav-create" aria-pressed="true">Crear enlace</button>
+      <button type="button" id="nav-list" aria-pressed="false">Mis enlaces</button>
+      <button type="button" id="nav-stats" aria-pressed="false">Métricas y detalle</button>
+    </nav>
+  </header>
 
-    <footer class="site-footer">
-      <p>Lenguaje de Programación · 2026</p>
-    </footer>
+  <main>
+    <!-- Pantalla 1: Crear / acortar enlace -->
+    <section id="screen-create" aria-labelledby="create-title">
+      <h2 id="create-title">Acortar enlace</h2>
+      <form id="link-form" novalidate>
+        <label for="original-url">URL original</label>
+        <div class="row">
+          <input id="original-url" name="originalUrl" type="url" maxlength="2048"
+            placeholder="https://ejemplo.com/ruta-larga" required autocomplete="off" />
+          <button type="submit">Acortar</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
 
-    <script type="module" src="./main.ts"></script>
-  </body>
+      <div id="created-result" class="result-card" hidden>
+        <p class="muted">Enlace corto generado:</p>
+        <div class="row">
+          <strong id="created-short-url"></strong>
+          <button type="button" id="copy-created-btn">Copiar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: Listado / gestión de enlaces -->
+    <section id="screen-list" aria-labelledby="list-title" hidden>
+      <h2 id="list-title">Enlaces creados <span id="link-count" class="count">0</span></h2>
+      <ul id="link-list" class="link-list"></ul>
+      <p id="empty-state" class="muted" hidden>Todavía no hay enlaces creados.</p>
+    </section>
+
+    <!-- Pantalla 3: Métricas y detalle -->
+    <section id="screen-stats" aria-labelledby="stats-title" hidden>
+      <h2 id="stats-title">Métricas y detalle</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="muted">Total de enlaces</span>
+          <strong id="stat-total-links">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="muted">Total de clics</span>
+          <strong id="stat-total-clicks">0</strong>
+        </div>
+      </div>
+
+      <h3>Enlaces destacados</h3>
+      <ul id="top-links-list" class="link-list"></ul>
+
+      <div id="link-detail" class="detail-box" hidden>
+        <h3>Detalle del enlace</h3>
+        <p><strong>Código:</strong> <span id="detail-code"></span></p>
+        <p><strong>Destino:</strong> <span id="detail-url"></span></p>
+        <p><strong>Clics:</strong> <span id="detail-clicks"></span></p>
+        <p><strong>Creado:</strong> <span id="detail-created-at"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Lenguaje de Programación · 2026</p>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+
 </html>
