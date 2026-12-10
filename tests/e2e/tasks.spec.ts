@@ -1,23 +1,24 @@
-// Prueba de extremo a extremo (E2E): un navegador real usa la aplicación como lo haría una persona.
-// Ejecuta:  npm run test:e2e   (la primera vez: npx playwright install chromium)
 import { expect, test } from '@playwright/test';
 
-test('una persona agrega una tarea y la marca como hecha', async ({ page }) => {
+test('acorta una URL valida y la muestra en mis enlaces y metricas', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Acortador de enlaces');
 
-  const title = `Tarea E2E ${Date.now()}`;
-  await page.getByLabel('Título').fill(title);
-  await page.getByRole('button', { name: 'Agregar' }).click();
+  const url = `https://ejemplo.com/recurso-${Date.now()}`;
+  await page.getByLabel('URL original').fill(url);
+  await page.getByRole('button', { name: 'Acortar' }).click();
 
-  const checkbox = page.getByRole('checkbox', { name: title });
-  await expect(checkbox).toBeVisible();
-  await checkbox.check();
-  await expect(checkbox).toBeChecked();
+  await expect(page.getByText('Enlace corto generado:')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Mis enlaces' }).click();
+  await expect(page.getByText(url)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Métricas y detalle' }).click();
+  await expect(page.getByText('Total de enlaces')).toBeVisible();
 });
 
-test('muestra un error si el título está vacío', async ({ page }) => {
+test('muestra un error si la URL esta vacia', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Agregar' }).click();
-  await expect(page.getByRole('alert')).toHaveText('El título es obligatorio');
+  await page.getByRole('button', { name: 'Acortar' }).click();
+  await expect(page.getByRole('alert')).toHaveText('La URL es obligatoria.');
 });
